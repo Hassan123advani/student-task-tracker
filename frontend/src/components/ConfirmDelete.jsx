@@ -1,7 +1,8 @@
 import { useState } from "react";
 import Modal from "./Modal.jsx";
 
-export default function ConfirmDelete({ task, onConfirm, onClose }) {
+export default function ConfirmDelete({ tasks, onConfirm, onClose }) {
+  const many = tasks.length > 1;
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
 
@@ -9,7 +10,7 @@ export default function ConfirmDelete({ task, onConfirm, onClose }) {
     setDeleting(true);
     setError("");
     try {
-      await onConfirm(task);
+      await onConfirm(tasks);
     } catch (err) {
       setError(err.message);
       setDeleting(false);
@@ -17,13 +18,15 @@ export default function ConfirmDelete({ task, onConfirm, onClose }) {
   }
 
   return (
-    <Modal title="Delete this task?" onClose={onClose}>
+    <Modal title={many ? `Delete ${tasks.length} done tasks?` : "Delete this task?"} onClose={onClose}>
       {error && <p className="form-error" role="alert">{error}</p>}
-      <p className="confirm-text"><strong>{task.title}</strong> will be removed permanently.</p>
+      <p className="confirm-text">
+        {many ? "Every task marked as done" : <strong>{tasks[0].title}</strong>} will be removed.
+      </p>
       <div className="modal-actions">
-        <button type="button" className="btn btn-quiet" onClick={onClose} disabled={deleting}>Keep task</button>
+        <button type="button" className="btn btn-quiet" onClick={onClose} disabled={deleting}>{many ? "Keep tasks" : "Keep task"}</button>
         <button type="button" className="btn btn-danger" onClick={handleConfirm} disabled={deleting}>
-          {deleting ? "Deleting..." : "Delete task"}
+          {deleting ? "Deleting..." : many ? "Delete tasks" : "Delete task"}
         </button>
       </div>
     </Modal>

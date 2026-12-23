@@ -18,7 +18,12 @@ The frontend talks only to the backend API. Only the backend talks to Firestore.
 - Add, edit and delete tasks, with a confirmation before deleting
 - Mark a task Done or Pending with one click
 - Live count of pending tasks, overdue tasks and what is due in the next 7 days
-- Search by title or description, and filter by Pending or Done
+- Search by title or description, and filter by status, priority, due day or overdue
+- Sort by due date, priority, newest or title
+- Three views: list, board (drag a card to change its status) and month calendar
+- Copy a task, undo a delete, and delete all done tasks at once
+- Download the visible tasks as a CSV file for Excel
+- Dark mode, quick due dates, and keyboard shortcuts (`N` to add, `/` to search)
 - Validation in the form and again on the server
 - Loading and error messages, and a layout that works on phones
 

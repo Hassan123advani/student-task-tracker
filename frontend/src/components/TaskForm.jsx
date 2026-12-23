@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { todayKey } from "../utils/dates.js";
+import { nextDays, todayKey } from "../utils/dates.js";
 import { PRIORITIES, STATUSES, validateTask } from "../utils/validateTask.js";
 import Modal from "./Modal.jsx";
 
@@ -13,7 +13,10 @@ function Field({ id, label, error, children }) {
   );
 }
 
-/** Adds a task, or edits one when `task` is given (the fields start filled in). */
+// Label and how many days from today.
+const QUICK_DATES = { Today: 0, Tomorrow: 1, "Next week": 7 };
+
+/** Edits `task` when it has an id; otherwise adds a new one, starting from any values it holds. */
 export default function TaskForm({ task, onSave, onClose }) {
   const [values, setValues] = useState({
     title: task?.title ?? "",
@@ -29,6 +32,10 @@ export default function TaskForm({ task, onSave, onClose }) {
   function handleChange({ target }) {
     setValues((current) => ({ ...current, [target.name]: target.value }));
     setErrors((current) => ({ ...current, [target.name]: undefined }));
+  }
+
+  function setDueDate(dueDate) {
+    handleChange({ target: { name: "dueDate", value: dueDate } });
   }
 
   async function handleSubmit(event) {
@@ -62,7 +69,7 @@ export default function TaskForm({ task, onSave, onClose }) {
   });
 
   return (
-    <Modal title={task ? "Edit task" : "Add task"} onClose={onClose}>
+    <Modal title={task?.id ? "Edit task" : "Add task"} onClose={onClose}>
       <form onSubmit={handleSubmit} noValidate>
         {formError && <p className="form-error" role="alert">{formError}</p>}
 
@@ -88,10 +95,17 @@ export default function TaskForm({ task, onSave, onClose }) {
           </Field>
         </div>
 
+        <div className="quick-dates">
+          <span>Due</span>
+          {Object.entries(QUICK_DATES).map(([label, days]) => (
+            <button key={label} type="button" onClick={() => setDueDate(nextDays(8)[days])}>{label}</button>
+          ))}
+        </div>
+
         <div className="modal-actions">
           <button type="button" className="btn btn-quiet" onClick={onClose} disabled={saving}>Cancel</button>
           <button type="submit" className="btn btn-primary" disabled={saving}>
-            {saving ? "Saving..." : task ? "Save changes" : "Add task"}
+            {saving ? "Saving..." : task?.id ? "Save changes" : "Add task"}
           </button>
         </div>
       </form>

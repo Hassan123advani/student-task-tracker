@@ -1,11 +1,19 @@
-import { daysUntil, describeDue, formatPart } from "../utils/dates.js";
+import { describeDue, formatPart } from "../utils/dates.js";
+import { isOverdue } from "../utils/selectTasks.js";
 
-export default function TaskCard({ task, busy, onToggle, onEdit, onDelete }) {
+export default function TaskCard({ task, busy, draggable = false, onToggle, onEdit, onDuplicate, onDelete }) {
   const done = task.status === "Done";
-  const overdue = !done && daysUntil(task.dueDate) < 0;
+  const className = ["card", done && "is-done", isOverdue(task) && "is-overdue"].filter(Boolean).join(" ");
 
   return (
-    <li className={`card${done ? " is-done" : ""}${overdue ? " is-overdue" : ""}`}>
+    <li
+      className={className}
+      draggable={draggable && !busy}
+      onDragStart={(event) => {
+        event.dataTransfer.setData("text/plain", task.id);
+        event.dataTransfer.effectAllowed = "move";
+      }}
+    >
       <time className="date-block" dateTime={task.dueDate}>
         <span className="date-day">{formatPart(task.dueDate, { day: "numeric" })}</span>
         <span>{formatPart(task.dueDate, { month: "short", year: "numeric" })}</span>
@@ -31,6 +39,9 @@ export default function TaskCard({ task, busy, onToggle, onEdit, onDelete }) {
         </button>
         <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => onEdit(task)} aria-label={`Edit ${task.title}`}>
           Edit
+        </button>
+        <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => onDuplicate(task)} aria-label={`Copy ${task.title}`}>
+          Copy
         </button>
         <button type="button" className="btn btn-quiet btn-delete" disabled={busy} onClick={() => onDelete(task)} aria-label={`Delete ${task.title}`}>
           Delete
