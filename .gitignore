@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+venv/
+
+# secrets - only the .env.example templates are committed
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# build output, logs, local tooling
+dist/
+*.log
+.vercel/
+.firebase/
+.DS_Store
+*.zip
