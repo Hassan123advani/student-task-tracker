@@ -8,6 +8,9 @@ A full-stack CRUD app for keeping track of university work. Each task has a titl
 | Backend | Node.js + Express REST API | Render |
 | Database | Firebase Firestore | Google Cloud |
 
+- **Live app:** https://student-task-tracker-murex.vercel.app
+- **Live API:** https://student-task-tracker-api-nyit.onrender.com/api/items (the free server sleeps when unused, so the first request can take up to a minute)
+
 The frontend talks only to the backend API. Only the backend talks to Firestore.
 
 ## Features
@@ -75,7 +78,7 @@ Example body for POST and PUT:
 
 Errors are JSON, for example `{ "message": "Task not found" }`. Validation errors also include an `errors` object with one message per field.
 
-To test every endpoint, import `backend/postman/student-task-tracker.postman_collection.json` into Postman and run the collection.
+To test every endpoint, import `backend/postman/student-task-tracker.postman_collection.json` into Postman and run the collection. It uses the live API; change its `baseUrl` variable to `http://localhost:5000` to test your local server.
 
 ## Environment variables
 
