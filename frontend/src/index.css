@@ -93,7 +93,7 @@ progress::-moz-progress-bar { background: #a9e0c1; }
 /* Tasks */
 .task-list { display: grid; gap: 12px; }
 .card { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 20px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.date-block { grid-row: span 2; display: grid; align-content: center; justify-items: center; align-self: start; padding: 10px 4px; border-radius: 8px; background: var(--page); color: var(--ink-soft); font-size: 0.8rem; font-weight: 600; }
+.date-block { grid-row: span 2; display: grid; align-content: center; justify-items: center; align-self: start; padding: 10px 4px; text-align: center; border-radius: 8px; background: var(--page); color: var(--ink-soft); font-size: 0.8rem; font-weight: 600; }
 .date-day { color: var(--ink); font-size: 1.9rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
 .is-overdue .date-block { background: var(--high-tint); color: var(--high); }
 .is-overdue .date-day, .is-overdue .due { color: var(--high); }
